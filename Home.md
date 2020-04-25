@@ -39,7 +39,7 @@ After some very, very basic performance tests with various batch numbers I got t
 focal loss: 0.104, box loss: 0.083, 1.159s/30-batch (fw: 0.472s, bw: 0.682s), 25.9 im/s, lr: 3e-05
 
 Let's check on things:
-kris@ls:~$ top -b -n1 | head -n20
+> kris@ls:~$ top -b -n1 | head -n20
 top - 17:34:50 up  2:25,  6 users,  load average: 5.31, 5.43, 4.96
 Tasks: 675 total,   3 running, 392 sleeping,   0 stopped,   0 zombie
 %Cpu(s):  4.9 us,  1.7 sy,  0.0 ni, 93.3 id,  0.1 wa,  0.0 hi,  0.1 si,  0.0 st
@@ -66,9 +66,9 @@ MemTotal:       264078340 kB
 MemFree:        28190344 kB
 MemAvailable:   244364464 kB
 Buffers:          233408 kB
-
+> 
 ...the CPUs are sleeping (relatively speaking) but that's still roughly 235GB of RAM!!!! 110 cores with hyperthreading and 256GB of RAM. The kid in that Radio Shack from 1995 can't comprehend these numbers.
-
+> 
 kris@ls:~$ nvidia-smi
 Sat Apr 25 17:37:16 2020       
 +-----------------------------------------------------------------------------+
@@ -93,7 +93,7 @@ Sat Apr 25 17:37:16 2020
 |    0      7643      C   /opt/conda/bin/python                       9539MiB |
 |    1      7644      C   /opt/conda/bin/python                       9183MiB |
 +-----------------------------------------------------------------------------+
-
+> 
 Most amazingly according to nvidia-smi I'm using about 500 watts between the two, all in about four vertical inches (thanks again for that genius motherboard layout, Supermicro)... I had to take the side panel off and rig up a box fan. Again, 1995 all over... (Spoiler alert: I put her on a Wemo insight integrated to my Home Assistant instance so I could track costs with kWh). Total system power draw from the outlet: 700 watts.
 
 Stay tuned for updates with training time, energy usage, and overall costs.
