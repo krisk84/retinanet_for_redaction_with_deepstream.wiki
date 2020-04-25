@@ -1,6 +1,4 @@
-``Welcome to the retinanet_for_redaction_with_deepstream wiki!
-
-I stumbled through it so you don't have to!
+# I stumbled through it so you don't have to!
 
 I was intrigued with [this post](https://devblogs.nvidia.com/real-time-redaction-app-nvidia-deepstream-part-1-training/) to go a little deeper with some of my Jetson hardware and get into training. Let's (briefly) start with some personal history.
 
