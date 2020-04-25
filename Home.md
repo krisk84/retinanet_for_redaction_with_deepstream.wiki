@@ -30,7 +30,10 @@ Anyway, I'm instantly transported back to 1995 when I mash "ENTER" to execute a 
 
 After a few days and once I had finally shuffled around my dataset we could get down to the fun stuff - working these "blinged-out LED ricer gamer" Nvidia GPUs to do some training (and burn some coal at a power plant somewhere).
 
-I did some fourth-grade math (about all I'm good for) and moved around the iterations and milestones. Because I don't have a DGX-1 and we all die eventually I didn't think I could wait for 60K. Based on [this graph](https://devblogs.nvidia.com/wp-content/uploads/2020/01/image4-e1581466282623-768x415.png) 30K iterations seemed "good enough" for me.
+I did some fourth-grade math (about all I'm good for) and moved around the iterations and milestones. Because I don't have a DGX-1 and we all die eventually I didn't think I could wait for 60K. Based on 
+![this graph](https://devblogs.nvidia.com/wp-content/uploads/2020/01/image4-e1581466282623-768x415.png) 
+
+30K iterations seemed "good enough" for me.
 
 When I installed the 1080 Tis in the Supermicro I was deeply concerned about the PCI-E slot layout. Long story short you basically sandwich them next to each other close enough that the fans rub unless you MacGyver a spacer from an HDMI plug to separate them... One 16x PCI-E 3.0 slot per CPU but WHY WHY WHY Supermicro did you have to put them next to each other?!?!? I also never thought I'd have to research when plastic melts (because your GPUs are reporting internal temps of ~75 C).
 
@@ -39,61 +42,14 @@ After some very, very basic performance tests with various batch numbers I got t
 focal loss: 0.104, box loss: 0.083, 1.159s/30-batch (fw: 0.472s, bw: 0.682s), 25.9 im/s, lr: 3e-05
 
 Let's check on things:
-``kris@ls:~$ top -b -n1 | head -n20
-top - 17:34:50 up  2:25,  6 users,  load average: 5.31, 5.43, 4.96
-Tasks: 675 total,   3 running, 392 sleeping,   0 stopped,   0 zombie
-%Cpu(s):  4.9 us,  1.7 sy,  0.0 ni, 93.3 id,  0.1 wa,  0.0 hi,  0.1 si,  0.0 st
-KiB Mem : 26407833+total, 28198616 free, 15523860 used, 22035587+buff/cache
-KiB Swap:        0 total,        0 free,        0 used. 24429364+avail Mem 
+![top](https://github.com/krisk84/retinanet_for_redaction_with_deepstream/raw/Jetpack4.3/top.png)
 
-  PID USER      PR  NI    VIRT    RES    SHR S  %CPU %MEM     TIME+ COMMAND
- 7779 root      20   0 15.111g 1.911g 166776 S 100.0  0.8  39:43.23 python
- 7643 root      20   0 38.927g 4.481g 1.691g R  94.4  1.8 153:55.62 python
- 7644 root      20   0 38.432g 4.429g 1.714g R  94.4  1.8 152:48.97 python
- 4174 root      20   0       0      0      0 S  22.2  0.0  22:19.47 nv_queue
- 4975 root      20   0       0      0      0 S  11.1  0.0  21:25.48 nv_queue
-24560 kris      20   0   44600   4436   3340 R  11.1  0.0   0:00.04 top
-   12 root      20   0       0      0      0 I   5.6  0.0   0:12.55 rcu_sched
-    1 root      20   0  226176   9852   6788 S   0.0  0.0   0:03.48 systemd
-    2 root      20   0       0      0      0 S   0.0  0.0   0:00.02 kthreadd
-    3 root       0 -20       0      0      0 I   0.0  0.0   0:00.00 rcu_gp
-    4 root       0 -20       0      0      0 I   0.0  0.0   0:00.00 rcu_par_gp
-    6 root       0 -20       0      0      0 I   0.0  0.0   0:00.00 kworker/0:0H-kb
-    7 root      20   0       0      0      0 I   0.0  0.0   0:00.15 kworker/0:1-eve
+![meminfo](https://github.com/krisk84/retinanet_for_redaction_with_deepstream/raw/Jetpack4.3/meminfo.png)
 
-kris@ls:~$ head -n4 /proc/meminfo 
-MemTotal:       264078340 kB
-MemFree:        28190344 kB
-MemAvailable:   244364464 kB
-Buffers:          233408 kB
-``
 ...the CPUs are sleeping (relatively speaking) but that's still roughly 235GB of RAM!!!! 110 cores with hyperthreading and 256GB of RAM. The kid in that Radio Shack from 1995 can't comprehend these numbers.
-``
-kris@ls:~$ nvidia-smi
-Sat Apr 25 17:37:16 2020       
-+-----------------------------------------------------------------------------+
-| NVIDIA-SMI 440.82       Driver Version: 440.82       CUDA Version: 10.2     |
-|-------------------------------+----------------------+----------------------+
-| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
-| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
-|===============================+======================+======================|
-|   0  GeForce GTX 108...  Off  | 00000000:04:00.0 Off |                  N/A |
-| 46%   69C    P2   237W / 250W |  10095MiB / 11173MiB |    100%      Default |
-+-------------------------------+----------------------+----------------------+
-|   1  GeForce GTX 108...  Off  | 00000000:81:00.0 Off |                  N/A |
-| 68%   77C    P2   192W / 250W |   9197MiB / 11178MiB |    100%      Default |
-+-------------------------------+----------------------+----------------------+
-                                                                               
-+-----------------------------------------------------------------------------+
-| Processes:                                                       GPU Memory |
-|  GPU       PID   Type   Process name                             Usage      |
-|=============================================================================|
-|    0      3922      G   /usr/lib/xorg/Xorg                           343MiB |
-|    0      5369      G   /usr/bin/sddm-greeter                        197MiB |
-|    0      7643      C   /opt/conda/bin/python                       9539MiB |
-|    1      7644      C   /opt/conda/bin/python                       9183MiB |
-+-----------------------------------------------------------------------------+
-``
+
+![nvidiasmi](https://github.com/krisk84/retinanet_for_redaction_with_deepstream/raw/Jetpack4.3/nvidiasmi.png)
+
 Most amazingly according to nvidia-smi I'm using about 500 watts between the two, all in about four vertical inches (thanks again for that genius motherboard layout, Supermicro)... I had to take the side panel off and rig up a box fan. Again, 1995 all over... (Spoiler alert: I put her on a Wemo insight integrated to my Home Assistant instance so I could track costs with kWh). Total system power draw from the outlet: 700 watts.
 
 Stay tuned for updates with training time, energy usage, and overall costs.
