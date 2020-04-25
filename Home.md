@@ -2,11 +2,13 @@
 
 I was intrigued with [this post](https://devblogs.nvidia.com/real-time-redaction-app-nvidia-deepstream-part-1-training/) to go a little deeper with some of my Jetson hardware and get into training. Let's (briefly) start with some personal history.
 
-In 1995 my family bought an IBM Aptiva from a local Radio Shack (for $2500) and I remember being AMAZED that it had 16MB of RAM, a Pentium 100 and 1 GB (a whole GIGABYTE) hard drive. About right for the time but compiling the Linux kernel was still an overnight thing and it seemed as though hardware would never catch up.
+In 1995 my family bought an IBM Aptiva from a local Radio Shack (for $2500) and I remember being AMAZED that it had 16MB of RAM, a Pentium 100 and 1 GB (a whole GIGABYTE) hard drive. About right for the time but compiling the Linux kernel was still an overnight thing and it seemed as though hardware would never catch up. Even the RAM was an upgrade and I still remember a direct quote from my dad while attempting it: **"I only wish I could meet the sadomasochistic son-of-a-bitch who designed this thing"**. I was eleven years old and while technically that may seem profane it was one of many early vocabulary lessons that I'm now very grateful for!
 
 Fast forward to the 2010s and for most tasks a $300 laptop from anywhere can do just about everything and anything. Finally hardware had eclipsed software and that (largely) maintained until now. Or so I thought...
 
-Overall this project was deeply humbling (DEEP - see what I did there?) Just when you think you have hot hardware you follow a how-to using a DGX-1 (MSRP - $130K, four years ago) and feel pretty small. I was tempted to do what you're intended to do and fire up a GPU/TPU instance on $CLOUDPROVIDEROFCHOICE but when I saw the pricing estimates I came back around to running it at home with what I had pretty quickly... Here's what happened. First, my overall configuration:
+Overall this project was deeply humbling (DEEP - see what I did there?) Just when you think you have hot hardware you follow a how-to using a DGX-1 (MSRP - $130K, four years ago) and feel pretty small. I was tempted to do what you're intended to do and fire up a GPU/TPU instance on $CLOUDPROVIDEROFCHOICE but when I saw the pricing estimates I came back around to running it at home with what I had pretty quickly... Here's what happened. 
+
+First, my overall configuration:
 
 - Supermicro X10DAI in a Supermicro SYS-7048A-T
 - Dual Xeon E5-2697 v3 (actually remarkably similar to the DGX-1)
@@ -20,7 +22,7 @@ Again, not bad, right?
 
 I intend for the resulting model to run on either a Jetson Nano or AGX with the latest Jetpack. Even though L4T 32 with Jetpack 4.3 was released last year Nvidia still writes their blog posts in 2020 based on much earlier releases for some inexplicable reason. Or maybe they're a huge corporation and there's some byzantine bureaucracy and resulting latency for blog posts to be published?! Anyway, all of my Github forks default to branches targeting recent Jetpack releases. Stumble #1.
 
-Then you need to get the [Open Images](https://storage.googleapis.com/openimages/web/index.html) dataset. By the time you're done it uses more than 1 TB of storage... Enter monopoly internet and slow-ass NAS storage over NFS (which performs HORRIBLY on small files like these, I discovered). That's a few quarantine days.
+Then you need to get the [Open Images](https://storage.googleapis.com/openimages/web/index.html) dataset. By the time you're done it uses more than 1 TB of storage... Enter monopoly internet and slow-ass NAS storage over NFS (which performs HORRIBLY on small files like these, I discovered). That's a few quarantine days gone.
 
 In the end what you REALLY need is the faces dataset (roughly 300K faces) which is actually about 100 GB and somewhat reasonable. I've cultivated it but it's still uploading to Azure blob storage (currently upset with Amazon) but I'll update this Wiki and the repo with a link when it's done. Shoutout to my guy Dave Taht who has done amazing BufferBloat work with the SQM stuff in OpenWRT so my link wasn't completely unusable during this)!
 
@@ -28,12 +30,12 @@ Anyway, I'm instantly transported back to 1995 when I mash "ENTER" to execute a 
 
 After a few days and once I had finally shuffled around my dataset we could get down to the fun stuff - working these "blinged-out LED ricer gamer" Nvidia GPUs to do some training (and burn some coal at a power plant somewhere).
 
-I did some fourth-grade math (about all I'm good for) and moved around the iterations and milestones. Because I don't have a DGX-1 and we all die eventually I didn't think I could wait for 60K. Based on 
+I did some fourth-grade math (about all I'm good for) and moved around the iterations and milestones. Because I don't have a DGX-1 and we all die eventually I didn't think I could wait for 60K iterations. Based on Nvidia's data:
 ![this graph](https://devblogs.nvidia.com/wp-content/uploads/2020/01/image4-e1581466282623-768x415.png) 
 
 30K iterations seemed "good enough" for me.
 
-When I installed the 1080 Tis in the Supermicro I was deeply concerned about the PCI-E slot layout. Long story short you basically sandwich them next to each other close enough that the fans rub unless you MacGyver a spacer from an HDMI plug to separate them... One 16x PCI-E 3.0 slot per CPU but WHY WHY WHY Supermicro did you have to put them next to each other?!?!? I also never thought I'd have to research when plastic melts (because your GPUs are reporting internal temps of ~75 C).
+When I installed the 1080 Tis in the Supermicro I was deeply concerned about the PCI-E slot layout. Long story short you basically sandwich them next to each other close enough that the fans rub unless you MacGyver a spacer from an HDMI plug to separate them... One 16x PCI-E 3.0 slot per CPU but WHY WHY WHY Supermicro did you have to put them next to each other?!?!? I also never thought I'd have to research when plastic melts (because your GPUs are reporting internal temps of ~75 C). I am my father's son so what else could I possibly say out loud?! **"I only wish I could meet the sadomasochistic son-of-a-bitch who designed this thing"**.
 
 After some very, very basic performance tests with various batch numbers I got to a place where I could fill practically all of the GPU RAM and come up with more than decent performance stats. Running currently:
 
