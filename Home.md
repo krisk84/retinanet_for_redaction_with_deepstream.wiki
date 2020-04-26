@@ -52,8 +52,8 @@ Let's check on things:
 
 ![nvidiasmi](https://github.com/krisk84/retinanet_for_redaction_with_deepstream/raw/Jetpack4.3/nvidiasmi.png)
 
-Most amazingly according to nvidia-smi I'm using about 500 watts between the two, all in about four vertical inches (thanks again for that genius motherboard layout, Supermicro)... I had to take the side panel off and rig up a box fan. Again, 1995 all over... (Spoiler alert: I put her on a Wemo insight integrated to my Home Assistant instance so I could track costs with kWh). Total system power draw from the outlet: 700 watts.
+Most amazingly according to nvidia-smi I'm using about 500 watts between the two, all in about four vertical inches (thanks again for that genius motherboard layout, Supermicro)... I had to take the side panel off and rig up a box fan. Again, 1995 all over... (I put her on a Wemo insight integrated to my Home Assistant instance so I could track costs with kWh). Total system power draw from the outlet: 700 watts.
 
 Stay tuned for updates with training time, energy usage, and overall costs.
 
-SPOLIER ALERT: Any business should just buy the hardware.
+SPOILER ALERT: Any business should just buy the hardware.
