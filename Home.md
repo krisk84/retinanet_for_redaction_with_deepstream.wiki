@@ -4,6 +4,8 @@ I was intrigued with [this post](https://devblogs.nvidia.com/real-time-redaction
 
 In 1995 my family bought an IBM Aptiva from a local Radio Shack (for $2500) and I remember being AMAZED that it had 16MB of RAM, a Pentium 100 and 1 GB (a whole GIGABYTE) hard drive. About right for the time but compiling the Linux kernel was still an overnight thing and it seemed as though hardware would never catch up. Even the RAM was an upgrade and I still remember a direct quote from my dad while attempting it: **"I only wish I could meet the sadomasochistic son-of-a-bitch who designed this thing"**. I was eleven years old and while technically that may seem profane it was one of many early vocabulary lessons that I'm now very grateful for!
 
+The vocab lessons came from my dad but everything else UNIX-related was taught to me by my mentor - Dave Snyder at WVA. #firstshoutout
+
 Fast forward to the 2010s and for most tasks a $300 laptop from anywhere can do just about everything and anything. Finally hardware had eclipsed software and that (largely) maintained until now. Or so I thought...
 
 Overall this project was deeply humbling (DEEP - see what I did there?) Just when you think you have hot hardware you follow a how-to using a DGX-1 (MSRP - $130K, four years ago) and feel pretty small. I was tempted to do what you're intended to do and fire up a GPU/TPU instance on $CLOUDPROVIDEROFCHOICE but when I saw the pricing estimates I came back around to running it at home with what I had pretty quickly... Here's what happened. 
