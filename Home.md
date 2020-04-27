@@ -4,8 +4,6 @@ I was intrigued with [this post](https://devblogs.nvidia.com/real-time-redaction
 
 In 1995 my family bought an IBM Aptiva from a local Radio Shack (for $2500) and I remember being AMAZED that it had 16MB of RAM, a Pentium 100 and 1 GB (a whole GIGABYTE) hard drive. About right for the time but compiling the Linux kernel was still an overnight thing and it seemed as though hardware would never catch up. Even the RAM was an upgrade and I still remember a direct quote from my dad while attempting it: **"I only wish I could meet the sadomasochistic son-of-a-bitch who designed this thing"**. I was eleven years old and while technically that may seem profane it was one of many early vocabulary lessons that I'm now very grateful for!
 
-The vocab lessons came from my dad but everything else UNIX-related was taught to me by my mentor - Dave Snyder at WVA. #firstshoutout
-
 Fast forward to the 2010s and for most tasks a $300 laptop from anywhere can do just about everything and anything. Finally hardware had eclipsed software and that (largely) maintained until now. Or so I thought...
 
 Overall this project was deeply humbling (DEEP - see what I did there?) Just when you think you have hot hardware you follow a how-to using a DGX-1 (MSRP - $130K, four years ago) and feel pretty small. I was tempted to do what you're intended to do and fire up a GPU/TPU instance on $CLOUDPROVIDEROFCHOICE but when I saw the pricing estimates I came back around to running it at home with what I had pretty quickly... Here's what happened. 
@@ -54,6 +52,12 @@ Let's check on things:
 
 Most amazingly according to nvidia-smi I'm using about 500 watts between the two, all in about four vertical inches (thanks again for that genius motherboard layout, Supermicro)... I had to take the side panel off and rig up a box fan. Again, 1995 all over... (I put her on a Wemo insight integrated to my Home Assistant instance so I could track costs with kWh). Total system power draw from the outlet: 700 watts.
 
-Stay tuned for updates with training time, energy usage, and overall costs.
+This is clearly going to take a while, time to get some sleep and come back later to check on this thing...
 
-SPOILER ALERT: Any business should just buy the hardware.
+![traintime](https://github.com/krisk84/retinanet_for_redaction_with_deepstream/raw/Jetpack4.3/traintime.png)
+
+As seen in the above screenshot it took almost exactly 10 hours to train with my current hardware configuration. Because I'm running 30K iterations instead of the Nvidia DGX-1 sample run of 60K iterations my fourth-grade math skills tell me it should take 20 hours or so to train 60K. Really not that bad and pretty amazing to me that eight Tesla V100s are "only" 2.5x faster than two 1080 Tis!
+
+Buuut what about power consumption/operating costs you ask? Last I checked the "residential average" for electricity costs in the US are about $0.07 / kWh. As noted before, rounding up my system power consumption from the outlet training this model used about 7K watts total (700 watts per hour, 10 hours). Using the nationwide average the power costs for training this model were roughly $0.49. Less than $0.50! The last thing I remember buying for $0.50 was a soda from a vending machine (in 1995)... Even when you factor in my additional fans, likely higher household air conditioning runtime, etc I think it's pretty safe to say this is an extremely economical way to run training scenarios at this scale.
+
+Next up, exporting and deploying the model for Jetson edge hardware!
