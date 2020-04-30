@@ -60,4 +60,12 @@ As seen in the above screenshot it took almost exactly 10 hours to train with my
 
 Buuut what about power consumption/operating costs you ask? Last I checked the "residential average" for electricity costs in the US are about $0.07 / kWh. As noted before, rounding up my system power consumption from the outlet training this model used about 7K watts total (700 watts per hour, 10 hours). Using the nationwide average the power costs for training this model were roughly $0.49. Less than $0.50! The last thing I remember buying for $0.50 was a soda from a vending machine (in 1995)... Even when you factor in my additional fans, likely higher household air conditioning runtime, etc I think it's pretty safe to say this is an extremely economical way to run training scenarios at this scale.
 
+**UPDATE:**
+
+To verify that training time scales linearly with the number of iterations I put the time in and did a run for 60K iterations:
+
+![traintime60](https://github.com/krisk84/retinanet_for_redaction_with_deepstream/raw/Jetpack4.3/traintime60.png)
+
+Roughly 20 hours of runtime and total energy cost of almost exactly $1.
+
 Next up, exporting and deploying the model for Jetson edge hardware!
