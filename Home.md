@@ -1,7 +1,5 @@
 # I stumbled through it so you don't have to!
 
-Skip to [deployment](https://github.com/krisk84/retinanet-examples/wiki) on a Jetson device if you want to get right to it.
-
 ## History
 
 I was intrigued with [this post](https://devblogs.nvidia.com/real-time-redaction-app-nvidia-deepstream-part-1-training/) to go a little deeper with some of my Jetson hardware and get into training. Let's (briefly) start with some personal history.
@@ -83,4 +81,4 @@ Roughly 20 hours of runtime and total energy cost of almost exactly $1.
 Next up, exporting and deploying the model for Jetson edge hardware!
 
 ## Deployment
-Follow the instructions from my retinanet-examples [wiki](https://github.com/krisk84/retinanet-examples/wiki)
+Follow the instructions from my retinanet-examples [wiki](https://github.com/krisk84/retinanet-examples/wiki) or follow the Deployment instructions on this wiki if you want to jump straight to running the app in a matter of minutes!
